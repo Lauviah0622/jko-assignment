@@ -1,0 +1,12 @@
+- FE
+  - vite
+  - TS
+  - React
+  - scroll library
+  - react query
+- BE
+  - fastify
+  - API
+    - all
+    - search
+- type 共用

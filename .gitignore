@@ -56,6 +56,15 @@ public/assets/
 .DS_Store
 Thumbs.db
 desktop.ini
+.vscode/*
+!.vscode/extensions.json
+.idea
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
 
 # IDEs
 .vscode/
@@ -71,3 +80,7 @@ Icon?
 # Windows
 ehthumbs.db
 Thumbs.db
+
+
+
+*.local
