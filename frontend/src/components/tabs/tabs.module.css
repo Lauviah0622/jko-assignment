@@ -1,0 +1,18 @@
+.tab {
+  position: relative;
+
+  &.current>div {
+    position: relative;
+  }
+
+  &.current>div::after {
+    content: "";
+    display: block;
+    height: 3px;
+    width: 100%;
+    bottom: 0;
+    background: var(--color-primary);
+    position: absolute;
+    border-radius: 100px 100px 0 0;
+  }
+}
