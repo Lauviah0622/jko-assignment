@@ -1,6 +1,7 @@
 # Node dependencies
 node_modules/
 **/node_modules/
+jspm_packages
 
 # Logs
 npm-debug.log*
@@ -18,10 +19,23 @@ pids
 
 # Debug
 *.log
+logs
+*.log
+npm-debug.log*
+
+# Grunt intermediate storage (http://gruntjs.com/creating-plugins#storing-task-files)
+.grunt
+
+# node-waf configuration
+.lock-wscript
+
+# Compiled binary addons (http://nodejs.org/api/addons.html)
+build/Release
 
 # Optional npm cache
 .npm
 .npmrc
+.node_repl_history
 
 # dotenv environment variables
 .env
@@ -32,6 +46,8 @@ pids
 coverage/
 .nyc_output/
 coverage-final.json
+lib-cov
+coverage
 
 # Jest
 jest.config.js
@@ -69,6 +85,7 @@ desktop.ini
 # IDEs
 .vscode/
 .idea/
+*code-workspace
 *.sublime-workspace
 *.sublime-project
 
@@ -81,6 +98,28 @@ Icon?
 ehthumbs.db
 Thumbs.db
 
+# 0x
+profile-*
 
+# vim swap files
+*.swp
+
+# webstorm
+.idea
+
+# clinic
+profile*
+*clinic*
+*flamegraph*
+
+# generated code
+examples/typescript-server.js
+test/types/index.js
 
 *.local
+
+
+# prisma
+
+.env
+generated

@@ -1,0 +1,17 @@
+{
+  "extends": "fastify-tsconfig",
+  "include": ["src/**/*.ts", "generated/**/*.ts", "prisma/**/*.ts"],
+  "compilerOptions": {
+    "outDir": "dist",
+    "sourceMap": true,
+    "baseUrl": ".",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "esModuleInterop": true,
+    "target": "ESNext",
+    "paths": {
+      "#/*": ["./src/*"],
+      "#prisma/*": ["./generated/prisma/*"]
+    }
+  }
+}
