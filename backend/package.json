@@ -14,10 +14,10 @@
     "test": "vitest",
     "start": "tsx --tsconfig ./tsconfig.json ./src/server.ts",
     "dev": "pnpm run start",
-    "start:docker": "node ./dist/server.mjs",
+    "start:docker": "node ./dist/server.js",
     "build": "rm -rf ./dist && tsup-node ./src/server.ts --outDir ./dist",
     "prisma:generate": "pnpm dlx prisma generate",
-    "prisma:seed": "pnpm dlx prisma seed"
+    "prisma:seed": "pnpm dlx prisma bd seed"
   },
   "keywords": [],
   "author": "",

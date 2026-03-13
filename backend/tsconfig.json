@@ -1,6 +1,6 @@
 {
   "extends": "fastify-tsconfig",
-  "include": ["src/**/*.ts", "generated/**/*.ts", "prisma/**/*.ts"],
+  "include": ["src/**/*.ts", "generated/**/*.ts", "prisma/**/*.ts", "health.test.ts"],
   "compilerOptions": {
     "outDir": "dist",
     "sourceMap": true,
