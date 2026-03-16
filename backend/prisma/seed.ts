@@ -28,21 +28,12 @@ const getRandomElements = <T>(input: T[], max: number): T[] => {
 }; 
 
 async function main(typesCount: number, itemsCount: number) {
-  const itemTypes = Array.from(new Array(typesCount), () => {
-  const word = faker.commerce.product()
-  return {
-    key: word.toLowerCase(),
-    name: word,
-  };
-}).filter(
-    (item, _, arr) => {
-      return (
-        arr.findIndex((v) => {
-          return v.key === item.key;
-        }) > 0
-      );
-    },
-  );
+  const itemTypes = faker.helpers
+    .uniqueArray(faker.commerce.product, typesCount)
+    .map((t) => ({
+      key: t.toLowerCase(),
+      name: t,
+    }));
 
   const result = await prisma.itemTypes.createManyAndReturn({
     data: itemTypes,
