@@ -1,4 +1,5 @@
 import {
+  Link,
   Outlet,
   createRootRoute,
   createRoute,
@@ -23,7 +24,10 @@ export const indexRoute = createRoute({
   component: function App() {
     return (
       <>
-        <Header title="12332" onBack={() => {}} />
+        <Header title="首頁喔 ☺️" onBack={() => {}} />
+        <div className='flex items-center justify-center h-full'>
+          <Link to='/donate/charity'>click to Charity</Link>
+        </div>
       </>
     );
   },
