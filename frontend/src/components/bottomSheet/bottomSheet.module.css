@@ -1,5 +1,5 @@
 .container {
-  position: fixed;
+  position: absolute;
   inset: 0;
   z-index: 1000;
   display: flex;
@@ -61,9 +61,10 @@
 }
 
 .header {
+  text-align: center;
   padding: 12px 16px;
   font-weight: 600;
-  font-size: 0.95rem;
+  font-size: 1rem;
   border-bottom: 1px solid rgba(0, 0, 0, 0.08);
 }
 

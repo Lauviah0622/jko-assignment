@@ -1,26 +1,31 @@
+import { useNavigate, useSearch } from "@tanstack/react-router";
 import { useCallback, useState } from "react";
 
-export const useSearch = () => {
+export const useSearchField = () => {
   const [isOpen, setIsOpen] = useState(false);
-  const [value, setValue] = useState('');
 
-  const onFieldChange = useCallback((value: string) => {
-    setValue(value);
-  }, []);
 
-  const onButtonClick = useCallback(() => {
-    setIsOpen(true);
-  }, []);
+  const navigate = useNavigate();
 
-  const onCancel = useCallback(() => {
-    setIsOpen(false);
-  }, []);
+
+  const onSearchChange = useCallback(
+    (value: string) => {
+      navigate({
+        // from: '.',
+        to: '.',
+        search: (prev) => ({ ...prev, s: value }),
+      });
+    },
+    [navigate],
+  );
+
+  const search = useSearch({ from: '/donate', select: (t) => t.s });
+
 
   return {
-    onClick: onButtonClick,
-    value,
-    onChange: onFieldChange,
-    onCancel,
+    setIsOpen,
+    search,
+    onChange: onSearchChange,
     isOpen,
   };
 };

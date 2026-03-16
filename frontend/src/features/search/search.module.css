@@ -1,0 +1,11 @@
+.container {
+  background: var(--color-bg-light);
+  max-height: 0px;
+  overflow: hidden;
+  transition: max-height 0.3s cubic-bezier(0.075, 0.82, 0.165, 1);
+}
+
+.open {
+  max-height: 64px;
+  transition: max-height 0.3s cubic-bezier(0.19, 1, 0.22, 1);
+}

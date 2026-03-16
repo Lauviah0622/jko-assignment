@@ -16,6 +16,7 @@ export const Tabs = <T extends string,>({ current, tabs, onClick }: TabsProps<T>
       {tabs.map((t) => {
         return (
           <div
+            key={t.key}
             className={cx(
               'text-sm text-font-primary flex-1/3 flex justify-center',
               current === t.key && 'font-bold text-[16px]',

@@ -2,7 +2,7 @@
 
 @theme {
   --color-bg-grey: rgb(244 244 246);
---color-bg-light: rgb(255 255 255);
+  --color-bg-light: rgb(255 255 255);
   --color-bg-dark: rgb(237 242 241);
   --color-primary: rgb(184 47 41);
   --color-font-primary: rgb(0 0 0);
@@ -41,6 +41,10 @@ body {
   width: 375px;
   height: 812px;
   background-color: var(--color-bg-grey);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
 
   @media screen and (max-width: 400px) {
     width: 100%;
@@ -49,4 +53,13 @@ body {
   @media screen and (max-height: 820px) {
     height: 100%;
   }
+}
+
+.hide-scrollbar {
+  -ms-overflow-style: none;  /* IE, Edge */
+  scrollbar-width: none;     /* Firefox */
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;             /* Chrome, Safari */
 }
