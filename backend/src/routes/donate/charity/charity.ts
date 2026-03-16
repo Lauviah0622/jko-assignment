@@ -1,25 +1,23 @@
 import { FastifyInstance } from 'fastify';
-import { produce } from 'immer';
 import {
-  SearchQuery,
-  searchQuerySchema,
-  SearchResponse,
-  searchResponseSchema,
+  CharitySearchSchema,
+  charityQuerySchema,
+  CharityResponseSchema,
+  charityResponseSchema,
 } from './schema';
-import { ItemsWhereInput } from '#prisma/models';
 import { Prisma } from '#prisma/client';
 
 export default async function charityRoute(app: FastifyInstance) {
   app.get<{
-    Querystring: SearchQuery;
-    Reply: SearchResponse;
+    Querystring: CharitySearchSchema;
+    Reply: CharityResponseSchema;
   }>(
     '/charity',
     {
       schema: {
-        querystring: searchQuerySchema,
+        querystring: charityQuerySchema,
         response: {
-          200: searchResponseSchema,
+          200: charityResponseSchema,
         },
       },
     },
@@ -62,12 +60,19 @@ export default async function charityRoute(app: FastifyInstance) {
 
       const items = await app.prisma.items.findMany(query);
 
+      const hasNextPage = perPage > 0 ? items.length >= perPage : false;
+
       return {
         perPage: request.query?.perPage ?? 0,
         page: request.query?.page ?? 0,
         search: request.query?.search ?? '',
+        hasNextPage,
         data: items,
       };
     },
   );
+
+    app.setErrorHandler((er) => {
+      console.log(er);
+    });
 }

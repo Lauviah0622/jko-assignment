@@ -14,22 +14,6 @@ export const searchQuerySchema = {
 
 export const searchResponseSchema = {
   type: 'object',
-  definitions: {
-    Item: {
-      type: 'object',
-      properties: {
-        avatar: { type: 'string', format: 'uri' },
-        name: { type: 'string' },
-        desc: { type: 'string' },
-        types: {
-          type: 'array',
-          items: { type: 'string' },
-        },
-      },
-      required: ['avatar', 'name', 'desc', 'types'],
-      additionalProperties: false,
-    },
-  },
   properties: {
     hasNextPage: { type: 'boolean' },
     perPage: { type: 'integer', minimum: 1, maximum: 100 },
@@ -43,6 +27,27 @@ export const searchResponseSchema = {
   required: ['perPage', 'page', 'search', 'data'],
   additionalProperties: false,
 } as const satisfies JSONSchema;
+
+export const makeSearchResponseSchema = <T extends JSONSchema>(item: T) => {
+  return {
+    type: 'object',
+    definitions: {
+      Item: item,
+    },
+    properties: {
+      hasNextPage: { type: 'boolean' },
+      perPage: { type: 'integer', minimum: 1, maximum: 100 },
+      page: { type: 'integer', minimum: 1 },
+      search: { type: 'string', minLength: 1 },
+      data: {
+        type: 'array',
+        items: { $ref: '#/definitions/Item' },
+      },
+    },
+    required: ['perPage', 'page', 'search', 'data'],
+    additionalProperties: false,
+  } as const satisfies JSONSchema;
+}
 
 
 export type SearchQuery = FromSchema<typeof searchQuerySchema>;
