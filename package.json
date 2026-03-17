@@ -4,7 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "docker:dev:be": "docker compose up -d postgres",
+    "docker:dev:postgres": "docker compose up -d postgres",
     "docker:build:be": "docker compose build",
     "docker:push:be": "./scripts/image-push.sh"
   },
