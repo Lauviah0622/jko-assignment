@@ -1,5 +1,7 @@
 # JKO Assignment - Monorepo
 
+link: https://jko-fe.lavif.me/
+
 ## 📋 Prerequisites
 
 Before you begin, ensure you have the following installed:

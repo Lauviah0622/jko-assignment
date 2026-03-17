@@ -25,8 +25,15 @@ export const indexRoute = createRoute({
     return (
       <>
         <Header title="首頁喔 ☺️" onBack={() => {}} />
-        <div className='flex items-center justify-center h-full'>
-          <Link to='/donate/charity'>click to Charity</Link>
+        <div className="flex items-center justify-center h-full flex-col gap-5">
+          <Link to="/donate/charity">click to Charity</Link>
+
+          <a
+            href="https://github.com/Lauviah0622/jko-assignment"
+            target="_blank"
+          >
+            click to repo
+          </a>
         </div>
       </>
     );
